@@ -1,6 +1,9 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+import tensorflow as tf
+import numpy as np
+import json
 from PIL import Image
 
 st.set_page_config(page_title="GreenSight Nexus", page_icon="🌿", layout="wide")
