@@ -29,6 +29,14 @@ div.stButton > button:hover { background:#174b2e; color:white; }
 """, unsafe_allow_html=True)
 
 PAGES = ["Home", "Tree Health AI", "Urban Green Intelligence", "Insights", "About"]
+@st.cache_resource
+def load_tree_model():
+    model = tf.keras.models.load_model("greensight_final (1).keras")
+
+    with open("class_names.json", "r") as f:
+        class_names = json.load(f)
+
+    return model, class_names
 if "page" not in st.session_state:
     st.session_state.page = "Home"
 
